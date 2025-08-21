@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Pastry & Coffee</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #3e2723;
+    }
+
+    header {
+      background: linear-gradient(90deg, #800020, #3e2723);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fbc02d;
+    }
+
+    /* ==== HERO ==== */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: fadeInDown 1.2s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ==== SECTIONS ==== */
+    section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #800020;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-body h4 {
+      color: #3e2723;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: #5d4037;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #800020;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #5d4037;
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      background: #3e2723;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* ==== NOTIF ==== */
+    #notif {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #800020;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      display: none;
+      animation: fadeInOut 3s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% {opacity: 0; transform: translateY(20px);}
+      10% {opacity: 1; transform: translateY(0);}
+      90% {opacity: 1; transform: translateY(0);}
+      100% {opacity: 0; transform: translateY(20px);}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>☕ Pastry & Coffee</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#pastry">Pastry</a></li>
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Nikmati Pastry & Coffee Setiap Hari</h2>
+      <p>Croissant hangat & kopi segar untuk momen terbaikmu.</p>
+    </div>
+  </section>
+
+  <section class="products" id="pastry">
+    <h3>Aneka Pastry</h3>
+    <div class="grid" id="pastry-grid"></div>
+  </section>
+
+  <section class="products" id="coffee">
+    <h3>Aneka Coffee</h3>
+    <div class="grid" id="coffee-grid"></div>
+  </section>
+
+  <footer id="kontak">
+    <p>📍 JL. Mawar No. 123, Jakarta | ☎ 0812-3456-7890</p>
+    <p>&copy; 2025 Pastry & Coffee. All rights reserved.</p>
+  </footer>
+
+  <div id="notif">Ditambahkan ke keranjang!</div>
+
+  <script>
+    // Data Pastry
+    const pastries = [
+      {name: "Croissant Mentega", desc: "Lembut dan gurih dengan aroma mentega.", img: "https://images.unsplash.com/photo-1587986048854-dc92cf3fbf09?auto=format&fit=crop&w=800&q=80"},
+      {name: "Eclair Coklat", desc: "Isi krim vanila dengan topping coklat pekat.", img: "https://images.unsplash.com/photo-1617196038011-7efb76c9bca1?auto=format&fit=crop&w=800&q=80"},
+      {name: "Fruit Tart", desc: "Tart renyah dengan buah segar.", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"}
+    ];
+
+    // Data Coffee
+    const coffees = [
+      {name: "Espresso", desc: "Kopi hitam pekat, kaya rasa.", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"},
+      {name: "Cappuccino", desc: "Espresso, susu, dan busa lembut.", img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80"},
+      {name: "Latte", desc: "Espresso lembut dengan susu hangat.", img: "https://images.unsplash.com/photo-1525130413817-d45c1d127c42?auto=format&fit=crop&w=800&q=80"}
+    ];
+
+    const pastryGrid = document.getElementById("pastry-grid");
+    const coffeeGrid = document.getElementById("coffee-grid");
+
+    function renderProducts(list, grid) {
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <h4>${p.name}</h4>
+            <p>${p.desc}</p>
+            <a href="#" class="btn">Tambah</a>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        // event listener tombol
+        card.querySelector(".btn").addEventListener("click", e => {
+          e.preventDefault();
+          showNotif();
+        });
+      });
+    }
+
+    function showNotif() {
+      const notif = document.getElementById("notif");
+      notif.style.display = "block";
+      setTimeout(() => notif.style.display = "none", 3000);
+    }
+
+    renderProducts(pastries, pastryGrid);
+    renderProducts(coffees, coffeeGrid);
+  </script>
+</body>
+</html>
